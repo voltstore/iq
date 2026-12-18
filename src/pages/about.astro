@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import Page from '../components/pages/About.astro';
+import { ctx } from '../i18n.js';
+const c = ctx('ar', 'about');
+---
+<Base lang="ar" page="about" title={c.L.nav['about']}><Page c={c} /></Base>

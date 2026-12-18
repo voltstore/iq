@@ -1,0 +1,25 @@
+---
+const { c, filters = false } = Astro.props;
+const { t, u, list, site, pad2, yt, has, L } = c;
+const projects = list(site.projects);
+const used = [...new Set(projects.map((p) => p.status).filter(Boolean))];
+---
+{filters && used.length > 1 && (
+  <div class="filters rv" role="tablist">
+    <button class="on" data-f="all">{L.filterAll}</button>
+    {used.map((s) => <button data-f={s}>{L.status[s] || s}</button>)}
+  </div>
+)}
+<div class="pgrid" id="pgrid">
+  {projects.map((p, i) => (
+    <article class="pcard rv" tabindex="0" data-status={p.status || ''} data-img={u(p.image)} data-yt={yt(p.video)}
+      data-title={t(p, 'title')} data-desc={[t(p, 'category'), L.status[p.status], t(p, 'location'), t(p, 'desc')].filter(Boolean).join(' · ')}>
+      {has(p.image) && <img src={u(p.image)} alt={t(p, 'title')} loading="lazy" decoding="async" />}
+      <div class="shade"></div>
+      <span class="idx">{pad2(i)}</span>
+      {p.status && <span class="st">{L.status[p.status]}</span>}
+      {yt(p.video) && <span class="play"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l14 8-14 8z" /></svg></span>}
+      <div class="meta"><small>{[t(p, 'category'), t(p, 'location')].filter(Boolean).join(' · ') || t(p, 'desc')}</small><b>{t(p, 'title')}</b></div>
+    </article>
+  ))}
+</div>

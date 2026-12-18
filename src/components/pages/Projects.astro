@@ -1,0 +1,16 @@
+---
+import PageHero from '../PageHero.astro';
+import HangGallery from '../HangGallery.astro';
+import ProjectGrid from '../ProjectGrid.astro';
+import Cta from '../Cta.astro';
+import Catalogs from '../Catalogs.astro';
+const { c } = Astro.props;
+const { L } = c;
+---
+<PageHero eyebrow={L.nav.projects} title={L.projectsPageTitle} lead={L.projectsPageLead} />
+<HangGallery c={c} eyebrow={L.projectsEyebrow} title={L.projectsTitle} lead={L.projectsLead} />
+<section class="projects" data-light="#ffffff">
+  <div class="wrap"><ProjectGrid c={c} filters /></div>
+</section>
+<Catalogs c={c} />
+<Cta c={c} />

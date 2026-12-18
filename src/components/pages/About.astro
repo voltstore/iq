@@ -1,0 +1,50 @@
+---
+import PageHero from '../PageHero.astro';
+import Marquee from '../Marquee.astro';
+import Cta from '../Cta.astro';
+import Stats from '../Stats.astro';
+const { c } = Astro.props;
+const { t, u, L, site, list, pad2 } = c;
+const { about } = site;
+---
+<PageHero eyebrow={L.nav.about} title={t(about, 'title')} lead={t(site.brand, 'member')} mark />
+
+<section class="story" data-light="#ffffff">
+  <div class="wrap story-grid">
+    <div class="story-media rv"><div class="pimg"><img src={u(about.image)} alt="" loading="lazy" decoding="async" /></div></div>
+    <div class="story-copy">
+      <h2 class="h2 split">{L.aboutTitle}</h2>
+      <p class="lead rv">{t(about, 'text')}</p>
+      <p class="lead rv">{t(about, 'story')}</p>
+    </div>
+  </div>
+</section>
+
+<Marquee items={L.marquee} />
+
+<Stats c={c} />
+
+<section class="values" data-light="#ffffff">
+  <div class="wrap">
+    <span class="eyebrow rv">{L.whyEyebrow}</span>
+    <h2 class="h2 split">{L.valuesTitle}</h2>
+    <div class="vgrid">
+      {list(site.values).map((v, i) => (
+        <article class="vcard rv"><span class="n">{pad2(i)}</span><h3>{t(v, 'title')}</h3><p>{t(v, 'desc')}</p></article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="process dark" data-light="#ffffff">
+  <div class="wrap">
+    <span class="eyebrow rv">{L.processEyebrow}</span>
+    <h2 class="h2 split">{L.processTitle}</h2>
+    <ol class="ptl" id="processLine">
+      <span class="fill"></span>
+      {list(site.steps).map((s, i) => <li><i>{pad2(i)}</i><b>{t(s, 'title')}</b></li>)}
+    </ol>
+  </div>
+</section>
+
+<Cta c={c} />

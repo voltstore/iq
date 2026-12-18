@@ -1,0 +1,41 @@
+---
+import Arrow from './Arrow.astro';
+const { c } = Astro.props;
+const { t, L, pad2, cats } = c;
+const items = cats();
+---
+{items.length > 0 && (
+<section class="cats" id="catalog" data-light="#ffffff">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow rv">{L.catEyebrow}</span>
+        <h2 class="h2 split">{L.catTitle}</h2>
+      </div>
+      <p class="lead rv">{L.catLead}</p>
+    </div>
+    <div class="kgrid">
+      {items.map((g, i) => {
+        const top = g.images.slice(0, 3);
+        return (
+          <article class="kcard rv" id={'cat-' + g.id} tabindex="0" role="button" aria-label={t(g, 'title')}
+            data-gallery={JSON.stringify(g.images)} data-title={t(g, 'title')} data-desc={t(g, 'desc')}>
+            <div class="deck">
+              {top.map((_, j) => top.length - 1 - j).map((k) => (
+                <div class={'layer l' + k}><img src={top[k]} alt={k === 0 ? t(g, 'title') : ''} loading="lazy" decoding="async" /></div>
+              ))}
+              <span class="kcount"><b>{g.images.length}</b> {L.photos}</span>
+            </div>
+            <div class="kbody">
+              <span class="n">{pad2(i)}</span>
+              <h3>{t(g, 'title')}</h3>
+              <p>{t(g, 'desc')}</p>
+              <span class="open">{L.openCat}<span class="go"><Arrow /></span></span>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+)}

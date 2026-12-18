@@ -1,0 +1,17 @@
+---
+import Arrow from './Arrow.astro';
+const { c } = Astro.props;
+const { L, href, waLink } = c;
+---
+<section class="cta dark" data-light="#ffffff">
+  <div class="wrap">
+    <h2 class="mega split">{L.ctaTitle}</h2>
+    <div class="cta-row rv">
+      <p class="lead">{L.ctaText}</p>
+      <div class="actions">
+        <a class="btn light" href={href('contact')}>{L.cta}<span class="dot"><Arrow /></span></a>
+        {waLink && <a class="btn ghost" href={waLink} target="_blank" rel="noopener">{L.whatsapp}</a>}
+      </div>
+    </div>
+  </div>
+</section>

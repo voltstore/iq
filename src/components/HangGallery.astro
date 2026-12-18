@@ -1,0 +1,19 @@
+---
+const { c, eyebrow, title, lead } = Astro.props;
+const { t, u, list, site, pad2 } = c;
+const projects = list(site.projects).filter((p) => c.has(p.image));
+---
+<section class="hang" id="hang" data-light="#ffffff">
+  <div class="hang-stage">
+    <div class="wrap hang-head">
+      <div>
+        <span class="eyebrow rv">{eyebrow}</span>
+        <h2 class="h2 split">{title}</h2>
+      </div>
+      <p class="lead rv">{lead}</p>
+    </div>
+    <canvas id="hang3d" aria-hidden="true"
+      data-items={JSON.stringify(projects.map((p, i) => ({ img: u(p.image), title: t(p, 'title'), desc: t(p, 'desc'), yt: c.yt(p.video), n: pad2(i) })))}></canvas>
+    <div class="hang-progress"><i id="hangProg"></i></div>
+  </div>
+</section>

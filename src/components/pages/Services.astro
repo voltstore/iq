@@ -1,0 +1,34 @@
+---
+import PageHero from '../PageHero.astro';
+import Cta from '../Cta.astro';
+import Tips from '../Tips.astro';
+const { c } = Astro.props;
+const { t, u, L, site, list, pad2, lines, cats } = c;
+const groups = Object.fromEntries(cats().map((g) => [g.id, g]));
+---
+<PageHero eyebrow={L.nav.services} title={L.servicesPageTitle} lead={L.servicesPageLead} />
+
+<section class="srows" data-light="#ffffff">
+  <div class="wrap">
+    {list(site.services).map((s, i) => (
+      <article class="srow" id={'s' + (i + 1)}>
+        <div class="srow-media rv"><div class="pimg"><img src={u(s.image)} alt={t(s, 'title')} loading="lazy" decoding="async" /></div></div>
+        <div class="srow-copy">
+          <span class="n rv">{pad2(i)}</span>
+          <h2 class="h2 split">{t(s, 'title')}</h2>
+          <p class="lead rv">{t(s, 'desc')}</p>
+          <ul class="ticks rv">{lines(t(s, 'details')).map((x) => <li>{x}</li>)}</ul>
+          {groups[s.catalog] && (
+            <button class="btn ghost catbtn rv" type="button" data-gallery={JSON.stringify(groups[s.catalog].images)} data-title={t(groups[s.catalog], 'title')} data-desc={t(groups[s.catalog], 'desc')}>
+              {L.viewPhotos} <em>{groups[s.catalog].images.length}</em><span class="dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5-5-8 7"/></svg></span>
+            </button>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<Tips c={c} />
+
+<Cta c={c} />

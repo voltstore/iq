@@ -1,0 +1,89 @@
+---
+import Arrow from '../Arrow.astro';
+import Marquee from '../Marquee.astro';
+import Cta from '../Cta.astro';
+import HangGallery from '../HangGallery.astro';
+import Stats from '../Stats.astro';
+import Featured from '../Featured.astro';
+const { c } = Astro.props;
+const { t, u, L, href, site, list, pad2 } = c;
+const { brand, hero, about } = site;
+const services = list(site.services);
+---
+<section class="hero" id="hero" data-light="#ffffff">
+  <div class="stage">
+    <div class="hero-word" aria-hidden="true"><span>IQ</span><span>CONSTRUCTING</span></div>
+    <canvas id="villa3d" aria-hidden="true"></canvas>
+    <div class="hero-fallback"><img src={u(site.projects.p7.image)} alt="" /></div>
+    <div class="hero-copy" id="copyA">
+      <span class="chip"><i></i>{t(brand, 'member')}</span>
+      <h1 class="split">{t(hero, 'title')}</h1>
+      <p class="sub">{t(hero, 'subtitle')}</p>
+      <div class="actions">
+        <a class="btn" href={href('contact')}>{t(hero, 'cta')}<span class="dot"><Arrow /></span></a>
+        <a class="btn ghost" href={href('projects')}>{L.nav.projects}</a>
+      </div>
+    </div>
+    <div class="hero-cards" id="heroCards">
+      <div class="hcard"><b>A→Z</b><span>{L.heroCard1}</span></div>
+      <div class="hcard dark"><b>3D</b><span>{L.heroCard2}</span></div>
+    </div>
+    <div class="hero-b" id="copyB">
+      <span class="eyebrow">{L.built}</span>
+      <p>{L.builtText}</p>
+      <div class="steps-mini" id="stepsMini">{list(site.steps).map((s) => <span>{t(s, 'title')}</span>)}</div>
+    </div>
+    <div class="hero-hint" id="scrollHint"><b></b>{L.scroll}</div>
+  </div>
+</section>
+
+<Marquee items={L.marquee} />
+
+<section class="intro" data-light="#ffffff">
+  <div class="wrap">
+    <span class="eyebrow rv">{L.introEyebrow}</span>
+    <p class="statement" id="statement">{t(about, 'text')}</p>
+    <a class="btn rv" href={href('about')}>{L.more}<span class="dot"><Arrow /></span></a>
+  </div>
+</section>
+
+<section class="sphere dark" id="sphere" data-light="#ffffff">
+  <canvas id="sphere3d" aria-hidden="true"></canvas>
+  <div class="wrap sphere-copy">
+    <span class="eyebrow rv">{L.sphereEyebrow}</span>
+    <h2 class="mega split">{L.sphereTitle}</h2>
+    <p class="lead rv">{L.sphereText}</p>
+  </div>
+  <span class="sphere-hint">{L.drag}</span>
+</section>
+
+<Stats c={c} />
+
+<section class="slist" data-light="#ffffff">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow rv">{L.servicesEyebrow}</span>
+      <h2 class="h2 split">{L.servicesTitle}</h2>
+    </div>
+    <ul class="rows">
+      {services.map((s, i) => (
+        <li class="row rv">
+          <a href={href('services') + '#s' + (i + 1)} data-img={u(s.image)}>
+            <span class="n">{pad2(i)}</span>
+            <b>{t(s, 'title')}</b>
+            <span class="d">{t(s, 'desc')}</span>
+            <span class="go"><Arrow /></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a class="btn rv" href={href('services')}>{L.allServices}<span class="dot"><Arrow /></span></a>
+  </div>
+  <div class="follow" id="follow"><img alt="" /></div>
+</section>
+
+<HangGallery c={c} eyebrow={L.projectsEyebrow} title={L.projectsTitle} lead={L.projectsLead} />
+
+<Featured c={c} />
+
+<Cta c={c} />

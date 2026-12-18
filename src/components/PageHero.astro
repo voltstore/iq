@@ -1,0 +1,14 @@
+---
+const { eyebrow = '', title = '', lead = '', mark = false } = Astro.props;
+---
+<section class="phero" data-light="#ffffff">
+  <div class="wrap phero-grid">
+    <div class="phero-copy">
+      <span class="eyebrow rv">{eyebrow}</span>
+      <h1 class="display split">{title}</h1>
+      {lead && <p class="lead rv">{lead}</p>}
+    </div>
+    {mark && <div class="phero-3d"><canvas id="mark3d" aria-hidden="true"></canvas></div>}
+  </div>
+  <div class="phero-line"><i></i></div>
+</section>

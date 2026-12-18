@@ -1,0 +1,8 @@
+---
+const { items = [], dark = true } = Astro.props;
+---
+<div class:list={['marquee', { light: !dark }]} aria-hidden="true">
+  <div class="track">
+    {[0, 1, 2, 3].map(() => items.map((m) => <span>{m}</span>))}
+  </div>
+</div>

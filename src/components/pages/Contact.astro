@@ -1,0 +1,48 @@
+---
+import PageHero from '../PageHero.astro';
+import Arrow from '../Arrow.astro';
+const { c } = Astro.props;
+const { t, L, site, has, telLink, waLink, waNum } = c;
+const ct = site.contact;
+const mapEmbed = has(ct.map_query) ? `https://www.google.com/maps?q=${encodeURIComponent(ct.map_query)}&output=embed` : '';
+const mapLink = has(ct.map_link) ? ct.map_link : has(ct.map_query) ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ct.map_query)}` : '';
+const social = [
+  ['Instagram', ct.instagram], ['Snapchat', ct.snapchat], ['TikTok', ct.tiktok], ['X', ct.x],
+].filter(([, url]) => has(url));
+---
+<PageHero eyebrow={L.nav.contact} title={t(ct, 'title')} lead={L.contactPageLead} mark />
+
+<section class="contact" data-light="#ffffff">
+  <div class="wrap">
+    <div class="cgrid">
+      {telLink && <a class="ccard rv" href={telLink}><small>{L.phone}</small><b dir="ltr">{ct.phone}</b><span class="go"><Arrow /></span></a>}
+      {waLink && <a class="ccard rv" href={waLink} target="_blank" rel="noopener"><small>{L.whatsapp}</small><b dir="ltr">+{waNum}</b><span class="go"><Arrow /></span></a>}
+      {has(ct.email) && <a class="ccard wide rv" href={`mailto:${ct.email}`}><small>{L.email}</small><b dir="ltr">{ct.email}</b><span class="go"><Arrow /></span></a>}
+      {has(t(ct, 'address')) && <div class="ccard wide rv"><small>{L.address}</small><b>{t(ct, 'address')}</b></div>}
+    </div>
+    <form class="cform rv" id="cform" novalidate data-email={ct.email} data-ok={L.form.ok}>
+      <h2 class="h3">{L.form.title}</h2>
+      <div class="fgrid">
+        <label><span>{L.form.name}</span><input id="f-name" name="name" autocomplete="name" required data-err={L.form.errName} /></label>
+        <label><span>{L.form.phone}</span><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required data-err={L.form.errPhone} /></label>
+        <label class="wide"><span>{L.form.type}</span>
+          <select id="f-type" name="type">{L.form.types.map((x) => <option>{x}</option>)}</select>
+        </label>
+        <label class="wide"><span>{L.form.msg}</span><textarea id="f-msg" name="msg" rows="4" required data-err={L.form.errMsg}></textarea></label>
+      </div>
+      <div class="frow">
+        <button class="btn" type="submit">{L.form.send}<span class="dot"><Arrow /></span></button>
+        <small>{L.form.note}</small>
+      </div>
+      <p class="fmsg" id="fmsg" role="status"></p>
+    </form>
+    {has(ct.reviews_link) && (
+      <a class="reviews rv" href={ct.reviews_link} target="_blank" rel="noopener"><span>{L.reviews}</span><span class="stars">★★★★★</span></a>
+    )}
+    {mapEmbed && <div class="map rv"><iframe src={mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="map"></iframe></div>}
+    {mapLink && <a class="btn rv" href={mapLink} target="_blank" rel="noopener">{L.openMap}<span class="dot"><Arrow /></span></a>}
+    {social.length > 0 && (
+      <div class="socials rv"><small>{L.socials}</small>{social.map(([n, url]) => <a href={url} target="_blank" rel="noopener">{n}</a>)}</div>
+    )}
+  </div>
+</section>

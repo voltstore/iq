@@ -1,0 +1,36 @@
+---
+const { c } = Astro.props;
+const { t, u, L, pad2, site, list, has } = c;
+const items = list(site.tips);
+---
+{items.length > 0 && (
+<section class="tips dark" data-light="#ffffff">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow rv">{L.tipsEyebrow}</span>
+        <h2 class="h2 split">{L.tipsTitle}</h2>
+      </div>
+      <p class="lead rv">{L.tipsLead}</p>
+    </div>
+    <div class="tgrid">
+      {items.map((x, i) => {
+        const pair = has(x.image) && has(x.image2);
+        return (
+          <article class={'tcard rv' + (pair ? ' pair' : '')}>
+            {(has(x.image) || has(x.image2)) && (
+              <div class="tmedia">
+                {has(x.image) && <figure data-gallery={JSON.stringify([u(x.image)])} data-title={t(x, 'title')} data-desc={t(x, 'text')}><img src={u(x.image)} alt="" loading="lazy" decoding="async" />{pair && <figcaption class="bad">✕ {L.wrong}</figcaption>}</figure>}
+                {has(x.image2) && <figure data-gallery={JSON.stringify([u(x.image2)])} data-title={t(x, 'title')} data-desc={t(x, 'text')}><img src={u(x.image2)} alt="" loading="lazy" decoding="async" />{pair && <figcaption class="good">✓ {L.right}</figcaption>}</figure>}
+              </div>
+            )}
+            <span class="n">{pad2(i)}</span>
+            <h3>{t(x, 'title')}</h3>
+            <p>{t(x, 'text')}</p>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+)}

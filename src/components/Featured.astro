@@ -1,0 +1,36 @@
+---
+import Arrow from './Arrow.astro';
+const { c } = Astro.props;
+const { t, u, L, pad2, href, site, cats, has } = c;
+const groups = Object.fromEntries(cats().map((g) => [g.id, g]));
+const items = Object.values(site.featured || {}).filter((f) => has(f.image));
+---
+{items.length > 0 && (
+<section class="feat" data-light="#ffffff">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow rv">{L.featEyebrow}</span>
+        <h2 class="h2 split">{L.featTitle}</h2>
+      </div>
+      <p class="lead rv">{L.featLead}</p>
+    </div>
+    <div class="bento">
+      {items.map((f, i) => {
+        const src = u(f.image);
+        const g = groups[f.catalog];
+        const start = g ? Math.max(0, g.images.indexOf(src)) : 0;
+        return (
+          <a class={'bcell rv b' + (i + 1)} href={href('projects') + (g ? '#cat-' + g.id : '')}
+            data-gallery={g ? JSON.stringify(g.images) : JSON.stringify([src])} data-start={start}
+            data-title={g ? t(g, 'title') : t(f, 'caption')} data-desc={g ? t(g, 'desc') : ''}>
+            <div class="pimg"><img src={src} alt={t(f, 'caption')} loading="lazy" decoding="async" /></div>
+            <span class="bcap"><small>{pad2(i)}</small><b>{t(f, 'caption')}</b>{g && <em>{g.images.length} {L.photos}</em>}</span>
+          </a>
+        );
+      })}
+    </div>
+    <a class="btn rv feat-btn" href={href('projects') + '#catalog'}>{L.allCats}<span class="dot"><Arrow /></span></a>
+  </div>
+</section>
+)}

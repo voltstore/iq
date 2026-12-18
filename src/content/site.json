@@ -1,0 +1,633 @@
+{
+  "brand": {
+    "name_ar": "معدل الذكاء للمقاولات",
+    "name_en": "IQ Constructing",
+    "tagline_ar": "بناء · تشطيبات · سباكة وكهرباء · عوازل · إدارة مشاريع",
+    "tagline_en": "Construction · Finishing · MEP · Insulation · Project Management",
+    "member_ar": "عضو الهيئة السعودية للمقاولين",
+    "member_en": "Member of the Saudi Contractors Authority"
+  },
+  "hero": {
+    "title_ar": "نبني\nالمستقبل.",
+    "title_en": "Building\nthe future.",
+    "subtitle_ar": "هندسة متقنة، ومشاريع طموحة، وقيمة تدوم. من الحفر والأساسات إلى العظم والتشطيب والتسليم.",
+    "subtitle_en": "Engineering excellence. Ambitious projects. Lasting value. From excavation and foundations to structure, finishing and handover.",
+    "cta_ar": "شوف مشاريعنا",
+    "cta_en": "Explore our projects",
+    "video": ""
+  },
+  "about": {
+    "title_ar": "نحوّل الأفكار إلى مبانٍ.",
+    "title_en": "We turn visions into structures.",
+    "text_ar": "معدل الذكاء للمقاولات شركة سعودية متخصصة في بناء الفلل والمباني السكنية وتشطيبها. نطبّق المخططات بدقة، ونتابع التفاصيل الصغيرة اللي ترفع جودة العمل: من تشريك الحديد وصب الخرسانة، إلى تأسيس السباكة والكهرباء والعزل والتشطيب.",
+    "text_en": "IQ Constructing is a Saudi company specialised in building and finishing villas and residential buildings. We follow the drawings precisely and care about the small details that raise the quality of the work: rebar, concrete, plumbing and electrical rough-in, insulation and finishing.",
+    "image": "/uploads/team.webp",
+    "image2": "/uploads/service-mep.webp",
+    "story_ar": "نشتغل بعقلية المهندس وعين صاحب البيت: كل مرحلة نستلمها نراجعها قبل نكمل عليها، ونصحح أخطاء المراحل السابقة إذا لقيناها. نوثق شغلنا بالصور والشرح، عشان العميل يعرف وش يصير في بيته خطوة بخطوة.",
+    "story_en": "We work with an engineer's mind and a homeowner's eye: we check every stage before building on it, and fix earlier mistakes when we find them. We document our work with photos and explanations, so the client knows what is happening in their home step by step."
+  },
+  "services": {
+    "s1": {
+      "title_ar": "أعمال العظم",
+      "title_en": "Structural Works",
+      "desc_ar": "قواعد وأعمدة وأسقف وصب خرسانة ودرج منشار ومقلوب، حسب المخطط وبإشراف هندسي.",
+      "desc_en": "Footings, columns, slabs, concrete pouring and stairs, built to the drawings under engineering supervision.",
+      "image": "/uploads/gallery/slab-heli-op.webp",
+      "details_ar": "القواعد والميدة والأعمدة\nالأسقف وصب الخرسانة\nالدرج المنشار والمقلوب\nتشريك الحديد حسب المخطط",
+      "details_en": "Footings, ground beams and columns\nSlabs and concrete pouring\nStaircases\nRebar to the drawings",
+      "catalog": "g5"
+    },
+    "s2": {
+      "title_ar": "التشطيبات",
+      "title_en": "Finishing",
+      "desc_ar": "لياسة وزوايا وتربيع، جبس، حجر طبيعي، أعمدة ديكورية وأعتاب وواجهات زجاج.",
+      "desc_en": "Plastering, gypsum, natural stone, decorative columns, cornices and glass facades.",
+      "image": "/uploads/gallery/stone-facade.webp",
+      "details_ar": "اللياسة والزوايا والتربيع\nالجبس وأسقف الإضاءة\nالحجر الطبيعي والواجهات\nالأعمدة الديكورية والأعتاب",
+      "details_en": "Plastering, corners and squaring\nGypsum and lighting ceilings\nNatural stone and facades\nDecorative columns and cornices",
+      "catalog": "g10"
+    },
+    "s3": {
+      "title_ar": "السباكة والكهرباء",
+      "title_en": "Plumbing & Electrical",
+      "desc_ar": "تأسيس كامل من الميدة، وتطبيق المخططات وتحديد أماكن المطابخ والحمامات بدقة.",
+      "desc_en": "Full rough-in from the ground beams, following the drawings for kitchens and bathrooms.",
+      "image": "/uploads/service-mep.webp",
+      "details_ar": "تأسيس من الميدة\nتطبيق مخطط المطابخ والحمامات\nتحديد أماكن الأجهزة بدقة\nاختبار الشبكات قبل الإغلاق",
+      "details_en": "Rough-in from the ground beams\nKitchen and bathroom layouts\nExact fixture positions\nTesting before closing up",
+      "catalog": "g2"
+    },
+    "s4": {
+      "title_ar": "العوازل",
+      "title_en": "Insulation",
+      "desc_ar": "عزل الأساسات والأسطح ودورات المياه بمواد معتمدة واختبار تعبئة قبل التسليم.",
+      "desc_en": "Waterproofing for foundations, roofs and wet areas with certified materials and flood testing.",
+      "image": "/uploads/gallery/base-insulated.webp",
+      "details_ar": "عزل الأساسات\nعزل الأسطح المكشوفة\nعزل دورات المياه\nاختبار التعبئة ٤٨ ساعة",
+      "details_en": "Foundation waterproofing\nExposed roof insulation\nWet-area waterproofing\n48-hour flood test",
+      "catalog": "g9"
+    },
+    "s5": {
+      "title_ar": "إدارة المشاريع والإشراف",
+      "title_en": "Project Management",
+      "desc_ar": "استلام الإشراف على الفلل والشقق ومعالجة أخطاء المراحل السابقة ومتابعة الجودة.",
+      "desc_en": "Supervising villas and apartments, fixing earlier-stage defects and following up on quality.",
+      "image": "/uploads/gallery/col1-supervision.webp",
+      "details_ar": "استلام الإشراف في أي مرحلة\nمعالجة أخطاء المراحل السابقة\nمتابعة الجودة والجدول\nتوثيق يومي بالصور",
+      "details_en": "Take over supervision at any stage\nFix earlier-stage defects\nQuality and schedule follow-up\nDaily photo reports",
+      "catalog": "g3"
+    },
+    "s6": {
+      "title_ar": "الحفر والإحلال والمسابح",
+      "title_en": "Excavation, Backfill & Pools",
+      "desc_ar": "حفر وإحلال بطبقات الحجر والجيوتكستايل والرص، ومسابح أوفرفلو بشلال مطري.",
+      "desc_en": "Excavation and layered backfill with geotextile and compaction, plus overflow pools.",
+      "image": "/uploads/gallery/base-backfill-loader.webp",
+      "details_ar": "الحفر والإحلال\nطبقات الحجر والجيوتكستايل والرص\nمسابح أوفرفلو بشلال مطري\nغرف توازن المياه",
+      "details_en": "Excavation and backfill\nStone layers, geotextile, compaction\nOverflow pools with rain waterfall\nBalance tanks",
+      "catalog": "g13"
+    }
+  },
+  "steps": {
+    "st1": {
+      "title_ar": "الحفر والإحلال",
+      "title_en": "Excavation"
+    },
+    "st2": {
+      "title_ar": "الأساسات والعزل",
+      "title_en": "Foundations"
+    },
+    "st3": {
+      "title_ar": "العظم والخرسانة",
+      "title_en": "Structure"
+    },
+    "st4": {
+      "title_ar": "التأسيس",
+      "title_en": "MEP rough-in"
+    },
+    "st5": {
+      "title_ar": "التشطيب",
+      "title_en": "Finishing"
+    },
+    "st6": {
+      "title_ar": "التسليم",
+      "title_en": "Handover"
+    }
+  },
+  "projects": {
+    "p1": {
+      "image": "/uploads/project-1.webp",
+      "video": "",
+      "title_ar": "فيلا سكنية بواجهة إطار",
+      "title_en": "Framed-facade villa",
+      "desc_ar": "مرحلة العظم ومباني البلوك",
+      "desc_en": "Structure and blockwork stage",
+      "status": "ongoing",
+      "category_ar": "سكني",
+      "category_en": "Residential",
+      "location_ar": "",
+      "location_en": ""
+    },
+    "p2": {
+      "image": "/uploads/project-2.webp",
+      "video": "",
+      "title_ar": "فيلا دورين وملحق",
+      "title_en": "Two-storey villa with annex",
+      "desc_ar": "مرحلة العظم",
+      "desc_en": "Structure stage",
+      "status": "ongoing",
+      "category_ar": "سكني",
+      "category_en": "Residential",
+      "location_ar": "",
+      "location_en": ""
+    },
+    "p3": {
+      "image": "/uploads/project-3.webp",
+      "video": "",
+      "title_ar": "فيلا قيد التنفيذ",
+      "title_en": "Villa under construction",
+      "desc_ar": "تخشيب وصب سقف الدور الأرضي",
+      "desc_en": "Formwork and ground-floor slab",
+      "status": "ongoing",
+      "category_ar": "سكني",
+      "category_en": "Residential",
+      "location_ar": "",
+      "location_en": ""
+    },
+    "p4": {
+      "image": "/uploads/project-6.webp",
+      "video": "",
+      "title_ar": "فيلا بكتلة بارزة",
+      "title_en": "Cantilever villa",
+      "desc_ar": "مرحلة العظم ومباني الدور الأول",
+      "desc_en": "Structure and first-floor blockwork",
+      "status": "ongoing",
+      "category_ar": "سكني",
+      "category_en": "Residential",
+      "location_ar": "",
+      "location_en": ""
+    },
+    "p5": {
+      "image": "/uploads/project-5.webp",
+      "video": "",
+      "title_ar": "فيلا سكنية حديثة",
+      "title_en": "Modern residential villa",
+      "desc_ar": "سقف الدور الأول",
+      "desc_en": "First-floor slab",
+      "status": "ongoing",
+      "category_ar": "سكني",
+      "category_en": "Residential",
+      "location_ar": "",
+      "location_en": ""
+    },
+    "p6": {
+      "image": "/uploads/project-8.webp",
+      "video": "",
+      "title_ar": "فيلا بمظلة خرسانية",
+      "title_en": "Villa with concrete canopy",
+      "desc_ar": "مرحلة العظم",
+      "desc_en": "Structure stage",
+      "status": "ongoing",
+      "category_ar": "سكني",
+      "category_en": "Residential",
+      "location_ar": "",
+      "location_en": ""
+    },
+    "p7": {
+      "image": "/uploads/project-7.webp",
+      "video": "",
+      "title_ar": "فيلا مكتملة الواجهات",
+      "title_en": "Completed facade villa",
+      "desc_ar": "تشطيب الواجهات والأعمدة الديكورية",
+      "desc_en": "Facade finishing and decorative columns",
+      "status": "done",
+      "category_ar": "سكني",
+      "category_en": "Residential",
+      "location_ar": "",
+      "location_en": ""
+    },
+    "p8": {
+      "image": "/uploads/land.webp",
+      "video": "",
+      "title_ar": "مشروع جديد",
+      "title_en": "New project",
+      "desc_ar": "قريباً: بداية أعمال الحفر",
+      "desc_en": "Coming soon: excavation starts",
+      "status": "upcoming",
+      "category_ar": "سكني",
+      "category_en": "Residential",
+      "location_ar": "",
+      "location_en": ""
+    }
+  },
+  "contact": {
+    "title_ar": "خلّنا نبني شي استثنائي.",
+    "title_en": "Let's build something extraordinary.",
+    "phone": "0556677741",
+    "whatsapp": "966556677741",
+    "email": "IQ.Construction.n@gmail.com",
+    "address_ar": "",
+    "address_en": "",
+    "map_query": "",
+    "map_link": "",
+    "reviews_link": "",
+    "instagram": "",
+    "snapchat": "",
+    "tiktok": "",
+    "x": ""
+  },
+  "values": {
+    "v1": {
+      "title_ar": "دقة في التنفيذ",
+      "title_en": "Precise execution",
+      "desc_ar": "نطبق المخططات حرفياً، بدون اجتهادات تكلّفك لاحقاً.",
+      "desc_en": "We follow the drawings exactly, with no guesswork that costs you later."
+    },
+    "v2": {
+      "title_ar": "شفافية كاملة",
+      "title_en": "Full transparency",
+      "desc_ar": "تشوف كل مرحلة بالصور والشرح أول بأول.",
+      "desc_en": "You see every stage with photos and explanations as it happens."
+    },
+    "v3": {
+      "title_ar": "مواد معتمدة",
+      "title_en": "Certified materials",
+      "desc_ar": "مواد مطابقة للمواصفات، واختبارات قبل التسليم.",
+      "desc_en": "Materials that meet the specs, tested before handover."
+    },
+    "v4": {
+      "title_ar": "إشراف هندسي",
+      "title_en": "Engineering supervision",
+      "desc_ar": "متابعة يومية للموقع من فريق يعرف وش يسوي.",
+      "desc_en": "Daily site follow-up by a team that knows the job."
+    }
+  },
+  "stats": {
+    "n1": {
+      "value": "",
+      "label_ar": "",
+      "label_en": ""
+    },
+    "n2": {
+      "value": "",
+      "label_ar": "",
+      "label_en": ""
+    },
+    "n3": {
+      "value": "",
+      "label_ar": "",
+      "label_en": ""
+    },
+    "n4": {
+      "value": "",
+      "label_ar": "",
+      "label_en": ""
+    }
+  },
+  "catalogs": {
+    "g1": {
+      "title_ar": "الأساسات والعزل",
+      "title_en": "Foundations & waterproofing",
+      "desc_ar": "تسليح القواعد والرقاب وصبها، ثم عزلها بالكامل بالبيتومين قبل الردم والدك، وصبة نظافة فوق نايلون عازل وشبك حديد.",
+      "desc_en": "Footings and necks reinforced and poured, fully waterproofed with bitumen before backfilling and compaction, then a blinding slab over a membrane and steel mesh.",
+      "images": [
+        "/uploads/gallery/base-insulated.webp",
+        "/uploads/gallery/base-rebar.webp",
+        "/uploads/gallery/found-rebar.webp",
+        "/uploads/gallery/base-poured.webp",
+        "/uploads/gallery/found-pour.webp",
+        "/uploads/gallery/found-level.webp",
+        "/uploads/gallery/base-insulated-wide.webp",
+        "/uploads/gallery/base-beams.webp",
+        "/uploads/gallery/base-backfill-loader.webp",
+        "/uploads/gallery/base-backfill.webp",
+        "/uploads/gallery/ground-mesh.webp",
+        "/uploads/gallery/ground-poured.webp",
+        "/uploads/gallery/base-slab.webp"
+      ]
+    },
+    "g2": {
+      "title_ar": "السباكة والكهرباء",
+      "title_en": "Plumbing & electrical",
+      "desc_ar": "تمديد الصرف من الميدة قبل الردم وضبط الميول بالميزان، وتحديد أماكن التمديدات على الجدار حسب المخطط قبل القص.",
+      "desc_en": "Drainage laid from the ground beams before backfilling with falls checked by level, and every route marked on the wall from the drawings before cutting.",
+      "images": [
+        "/uploads/gallery/plumb-worker.webp",
+        "/uploads/gallery/plumb-grade-beam.webp",
+        "/uploads/gallery/plumb-trench.webp",
+        "/uploads/gallery/plumb-level.webp",
+        "/uploads/gallery/mep-marking.webp",
+        "/uploads/gallery/mep-mixer.webp",
+        "/uploads/gallery/bath-reroute.webp"
+      ]
+    },
+    "g3": {
+      "title_ar": "تسليح وتخشيب الأعمدة",
+      "title_en": "Column rebar & formwork",
+      "desc_ar": "كانات حسب المخطط مع تكثيفها في أول وآخر متر، كفر للحديد، وتايروت يمنع فك العمود، وضبط الشاقول بالميزان بحضور المهندس.",
+      "desc_en": "Stirrups to the drawings, closer in the first and last metre, rebar cover blocks, tie rods that hold the form, and plumb checked with a level under the engineer's eye.",
+      "images": [
+        "/uploads/gallery/col1-supervision.webp",
+        "/uploads/gallery/col1-formwork-wide.webp",
+        "/uploads/gallery/col1-plumb.webp",
+        "/uploads/gallery/form-clamp.webp",
+        "/uploads/gallery/form-crane.webp",
+        "/uploads/gallery/form-check.webp",
+        "/uploads/gallery/rebar-close.webp",
+        "/uploads/gallery/rebar-roof.webp",
+        "/uploads/gallery/rebar-cage.webp",
+        "/uploads/gallery/stirrup-measure.webp",
+        "/uploads/gallery/stirrup-cage.webp"
+      ]
+    },
+    "g4": {
+      "title_ar": "صب الأعمدة وفك الشدات",
+      "title_en": "Column pouring & stripping",
+      "desc_ar": "رش الأخشاب بالماء قبل الصب، خرسانة تصل خلال ساعة، استخدام الهزاز، ووزن الأعمدة مباشرة بعد الصب. النتيجة أعمدة موزونة وسليمة من التعشيش.",
+      "desc_en": "Formwork wetted before pouring, concrete placed within an hour, vibrated, and columns checked for plumb right after. The result: straight columns with no honeycombing.",
+      "images": [
+        "/uploads/gallery/col-plumb.webp",
+        "/uploads/gallery/pour-truck.webp",
+        "/uploads/gallery/pour-vibrate.webp",
+        "/uploads/gallery/col-strip.webp",
+        "/uploads/gallery/col-finish.webp",
+        "/uploads/gallery/col-form.webp",
+        "/uploads/gallery/col-side.webp",
+        "/uploads/gallery/col1-stripped-wide.webp",
+        "/uploads/gallery/col1-stripped-top.webp",
+        "/uploads/gallery/pump-wall.webp",
+        "/uploads/gallery/beam-pour.webp"
+      ]
+    },
+    "g5": {
+      "title_ar": "صب الأسقف",
+      "title_en": "Slab pouring",
+      "desc_ar": "اختبار الهبوط وأخذ عينات للمختبر، صب بالمضخة، تنعيم يدوي وبالمروحة لقفل المسامات، ومعالجة الخرسانة بالماء بعد الصب.",
+      "desc_en": "Slump test and lab samples, pump pouring, hand and power-trowel finishing to close the pores, and water curing after the pour.",
+      "images": [
+        "/uploads/gallery/slab-heli-op.webp",
+        "/uploads/gallery/slab-pour.webp",
+        "/uploads/gallery/slab-slump.webp",
+        "/uploads/gallery/slab-cubes.webp",
+        "/uploads/gallery/slab-trowel-hand.webp",
+        "/uploads/gallery/slab-heli.webp",
+        "/uploads/gallery/slab-edge.webp",
+        "/uploads/gallery/slab-curing.webp",
+        "/uploads/gallery/slab-top-wide.webp",
+        "/uploads/gallery/slab-top.webp"
+      ]
+    },
+    "g6": {
+      "title_ar": "الدرج الخرساني",
+      "title_en": "Concrete staircases",
+      "desc_ar": "درج معلّق ودرج منشار مقلوب، بتسليح وتخشيب دقيق يعطي شكلاً نظيفاً بعد الفك.",
+      "desc_en": "Floating and inverted saw-tooth stairs, with precise rebar and formwork for a clean finish once stripped.",
+      "images": [
+        "/uploads/gallery/work-stairs.webp",
+        "/uploads/gallery/stair-saw.webp",
+        "/uploads/gallery/stair-rebar.webp"
+      ]
+    },
+    "g7": {
+      "title_ar": "مباني البلوك",
+      "title_en": "Blockwork",
+      "desc_ar": "بلوك معزول للجدران الخارجية يخفف الحرارة، وطوب للجدران الداخلية، وربط البلوك بالأعمدة بزوايا مثبتة.",
+      "desc_en": "Insulated blocks on external walls to keep the heat out, clay bricks inside, and every wall tied to the columns with fixed anchors.",
+      "images": [
+        "/uploads/gallery/block-insulated-row.webp",
+        "/uploads/gallery/block-tie.webp",
+        "/uploads/gallery/block-overview.webp",
+        "/uploads/gallery/block-crane.webp",
+        "/uploads/gallery/block-delivery.webp",
+        "/uploads/gallery/block-nailgun.webp"
+      ]
+    },
+    "g8": {
+      "title_ar": "أعمدة ديكورية وأعتاب",
+      "title_en": "Decorative columns & lintels",
+      "desc_ar": "صفوف أعمدة ديكورية متقاربة وأعتاب خرسانية، بشدات دقيقة تعطي خطوطاً مستقيمة ومنتظمة.",
+      "desc_en": "Rows of closely spaced decorative columns and concrete lintels, cast in precise formwork for clean, regular lines.",
+      "images": [
+        "/uploads/gallery/deco-columns-wide.webp",
+        "/uploads/gallery/deco-columns-row.webp",
+        "/uploads/gallery/deco-formwork-wide.webp",
+        "/uploads/gallery/deco-column-form.webp",
+        "/uploads/gallery/deco-lintel-wall.webp",
+        "/uploads/gallery/work-corridor.webp",
+        "/uploads/gallery/work-pergola.webp"
+      ]
+    },
+    "g9": {
+      "title_ar": "عزل الأسطح ودورات المياه",
+      "title_en": "Roof & wet-area waterproofing",
+      "desc_ar": "وزرة عند التقاء الجدار بالسطح، لفائف بيتومات 4 مم باللهب مع تراكب، فلاشنج ألمنيوم 1 مم وسيلانت للأطراف. ودورات المياه بعازل سائل طبقتين واختبار تعبئة ماء 48 ساعة.",
+      "desc_en": "A fillet where wall meets roof, 4 mm torch-on bitumen membranes with overlaps, 1 mm aluminium flashing and sealed edges. Wet areas get two coats of liquid membrane and a 48-hour flood test.",
+      "images": [
+        "/uploads/gallery/roof-torch.webp",
+        "/uploads/gallery/roof-membrane.webp",
+        "/uploads/gallery/roof-rolls.webp",
+        "/uploads/gallery/roof-fillet.webp",
+        "/uploads/gallery/roof-drain.webp",
+        "/uploads/gallery/roof-drain2.webp",
+        "/uploads/gallery/roof-flashing.webp",
+        "/uploads/gallery/roof-sealant.webp",
+        "/uploads/gallery/wet-tremco.webp",
+        "/uploads/gallery/wet-coat.webp"
+      ]
+    },
+    "g10": {
+      "title_ar": "اللياسة والتربيع",
+      "title_en": "Plastering & squaring",
+      "desc_ar": "خلطة موزونة لا تضعف ولا تتشقق، زوايا وشبك على الفواصل، ثم تعبئة وقدة على البؤج ورش وتمشيط، وفحص الاستقامة والزوايا ومقاسات الفتحات.",
+      "desc_en": "A weighed mix that won't weaken or crack, corner beads and mesh on joints, then fill, screed to the guide points, float, and check plumb, angles and opening sizes.",
+      "images": [
+        "/uploads/gallery/plaster-float.webp",
+        "/uploads/gallery/plaster-mix.webp",
+        "/uploads/gallery/plaster-fill.webp",
+        "/uploads/gallery/plaster-screed.webp",
+        "/uploads/gallery/plaster-level.webp",
+        "/uploads/gallery/plaster-door.webp",
+        "/uploads/gallery/plaster-mesh.webp",
+        "/uploads/gallery/plaster-beam.webp",
+        "/uploads/gallery/open-line.webp",
+        "/uploads/gallery/open-square.webp",
+        "/uploads/gallery/open-measure.webp"
+      ]
+    },
+    "g11": {
+      "title_ar": "الحجر الطبيعي والواجهات",
+      "title_en": "Natural stone & facades",
+      "desc_ar": "تركيب الحجر والرخام على الواجهات والأعمدة مع عازل صوف خلف الحجر، وتربيع الزوايا قطعة قطعة.",
+      "desc_en": "Stone and marble on facades and columns with wool insulation behind, and every corner squared piece by piece.",
+      "images": [
+        "/uploads/gallery/stone-facade.webp",
+        "/uploads/gallery/stone-columns.webp",
+        "/uploads/gallery/stone-layers.webp",
+        "/uploads/gallery/stone-square.webp",
+        "/uploads/gallery/stone-square2.webp",
+        "/uploads/gallery/stone-square3.webp"
+      ]
+    },
+    "g12": {
+      "title_ar": "واجهات الزجاج",
+      "title_en": "Glass facades",
+      "desc_ar": "واجهة زجاج كاملة تخفي الأعمدة من الخارج، تُخطط من مرحلة التصميم والعظم ببروز للميدة يُركّب عليه قطاع الألمنيوم والزجاج.",
+      "desc_en": "A full glass facade that hides the columns, planned from the design and structure stage with a projecting beam that carries the aluminium frame.",
+      "images": [
+        "/uploads/gallery/glass-facade.webp",
+        "/uploads/gallery/glass-structure.webp"
+      ]
+    },
+    "g13": {
+      "title_ar": "مسبح أوفرفلو بشلال مطري",
+      "title_en": "Overflow pool with rain waterfall",
+      "desc_ar": "تسليح جدران وأرضية المسبح وغرفة توازن المياه، وتمديد مواسير المسبح داخل الحديد قبل الصب.",
+      "desc_en": "Rebar for the pool walls, floor and balance tank, with all pool pipework placed inside the cage before pouring.",
+      "images": [
+        "/uploads/gallery/pool-rebar-corner.webp",
+        "/uploads/gallery/pool-formwork.webp",
+        "/uploads/gallery/pool-rebar-wall.webp",
+        "/uploads/gallery/pool-pipes.webp",
+        "/uploads/gallery/pool-shell-top.webp",
+        "/uploads/gallery/pool-walls.webp"
+      ]
+    },
+    "g14": {
+      "title_ar": "",
+      "title_en": "",
+      "desc_ar": "",
+      "desc_en": "",
+      "images": []
+    },
+    "g15": {
+      "title_ar": "",
+      "title_en": "",
+      "desc_ar": "",
+      "desc_en": "",
+      "images": []
+    },
+    "g16": {
+      "title_ar": "",
+      "title_en": "",
+      "desc_ar": "",
+      "desc_en": "",
+      "images": []
+    }
+  },
+  "featured": {
+    "f1": {
+      "image": "/uploads/gallery/glass-facade.webp",
+      "caption_ar": "واجهة زجاج مخفية الأعمدة",
+      "caption_en": "Glass facade, hidden columns",
+      "catalog": "g12"
+    },
+    "f2": {
+      "image": "/uploads/gallery/stone-facade.webp",
+      "caption_ar": "واجهات حجر طبيعي",
+      "caption_en": "Natural stone facades",
+      "catalog": "g11"
+    },
+    "f3": {
+      "image": "/uploads/gallery/work-stairs.webp",
+      "caption_ar": "درج خرساني معلّق",
+      "caption_en": "Floating concrete staircase",
+      "catalog": "g6"
+    },
+    "f4": {
+      "image": "/uploads/gallery/base-insulated.webp",
+      "caption_ar": "أساسات معزولة بالكامل",
+      "caption_en": "Fully waterproofed foundations",
+      "catalog": "g1"
+    },
+    "f5": {
+      "image": "/uploads/gallery/slab-heli-op.webp",
+      "caption_ar": "تنعيم سقف بالمروحة",
+      "caption_en": "Power-trowelling a slab",
+      "catalog": "g5"
+    },
+    "f6": {
+      "image": "/uploads/gallery/deco-columns-wide.webp",
+      "caption_ar": "أعمدة ديكورية",
+      "caption_en": "Decorative columns",
+      "catalog": "g8"
+    },
+    "f7": {
+      "image": "/uploads/gallery/col1-supervision.webp",
+      "caption_ar": "إشراف هندسي في الموقع",
+      "caption_en": "Engineering supervision on site",
+      "catalog": "g3"
+    },
+    "f8": {
+      "image": "/uploads/gallery/pool-rebar-corner.webp",
+      "caption_ar": "مسبح أوفرفلو بشلال مطري",
+      "caption_en": "Overflow pool with rain waterfall",
+      "catalog": "g13"
+    }
+  },
+  "tips": {
+    "t1": {
+      "title_ar": "الجسور المقلوبة في الأسطح",
+      "title_en": "Upstand beams on open roofs",
+      "text_ar": "في الأسطح والأماكن اللي ما فوقها بناء، الجسور المقلوبة تمنع التشققات اللي تظهر لما يتمدد البلاط، وتوفر عليك تعديلات لاحقاً.",
+      "text_en": "On roofs and areas with nothing built above, upstand beams prevent the cracks that appear when tiles expand, and save costly fixes later.",
+      "image": "",
+      "image2": ""
+    },
+    "t2": {
+      "title_ar": "الشبك والزوايا قبل اللياسة",
+      "title_en": "Mesh and corner beads before plastering",
+      "text_ar": "شبك اللياسة على الفواصل والزوايا للبناء ومواد التقوية واللياسة الجيدة تمنع التشققات من البداية.",
+      "text_en": "Plaster mesh on joints, corner beads and good bonding materials stop cracks before they start.",
+      "image": "",
+      "image2": ""
+    },
+    "t3": {
+      "title_ar": "صب الأسطح المكشوفة",
+      "title_en": "Finishing exposed roof slabs",
+      "text_ar": "تنعيم صبة السطح بالمروحة يقفل المسامات ويرفع جودة العزل لاحقاً. ما يغني عن العزل لكنه يساعده.",
+      "text_en": "Power-trowelling the roof slab closes the pores and improves the waterproofing later. It doesn't replace insulation, it helps it.",
+      "image": "",
+      "image2": ""
+    },
+    "t4": {
+      "title_ar": "واجهة زجاج تخفي الأعمدة",
+      "title_en": "A glass facade that hides the columns",
+      "text_ar": "تُخطط من مرحلة التصميم والعظم: يُعمل بروز للميدة للخارج يُركّب عليه قطاع الألمنيوم والزجاج.",
+      "text_en": "Plan it at the design and structure stage: the beam projects outwards to carry the aluminium and glass frame.",
+      "image": "",
+      "image2": ""
+    },
+    "t5": {
+      "title_ar": "الخرسانة يوم الصب",
+      "title_en": "Concrete on pour day",
+      "text_ar": "ما تتأخر الخرسانة أكثر من ساعة، واختبار الهبوط المسموح من 12 إلى 15، واختبارات تكسير في المختبر، ولا يُضاف ماء أو كمكل في الموقع.",
+      "text_en": "Concrete must arrive within an hour, slump between 12 and 15, cube tests in the lab, and no water or additives added on site.",
+      "image": "",
+      "image2": ""
+    },
+    "t6": {
+      "title_ar": "تعديل حمام الدور الأرضي",
+      "title_en": "Moving a ground-floor bathroom",
+      "text_ar": "التعديل بدون تكسير يرفع منسوب البيت. الصح تكسير الأرضية وإعادة تمديد الصرف بالميول الصحيحة.",
+      "text_en": "Changing it without breaking the floor raises the floor level. The right way is to break it and re-lay the drainage with correct falls.",
+      "image": "",
+      "image2": ""
+    },
+    "t7": {
+      "title_ar": "خزائن الملابس",
+      "title_en": "Wardrobes",
+      "text_ar": "إما كتف طابوق 60 سم للخزانة، أو إذا كانت زجاج تكون ديكورية بدون كتف، أو تُنفذ خشب أو أي مادة أخرى.",
+      "text_en": "Either a 60 cm block return for the wardrobe, or a decorative glass wardrobe with no return, or build it in wood or another material.",
+      "image": "",
+      "image2": ""
+    },
+    "t8": {
+      "title_ar": "تزريع الحديد",
+      "title_en": "Rebar doweling",
+      "text_ar": "فتحة 10 سم، تنظيف بالهواء والماء، مادة التحام، ثم تزريع الحديد. أي تزريع بدون هالخطوات ما يمسك.",
+      "text_en": "A 10 cm hole, cleaned with air and water, a bonding agent, then the bar. Skip these steps and the dowel won't hold.",
+      "image": "/uploads/gallery/dowel-wrong.webp",
+      "image2": "/uploads/gallery/dowel-right.webp"
+    }
+  }
+}

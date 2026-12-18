@@ -1,0 +1,95 @@
+import site from './content/site.json';
+
+export const PAGES = ['index', 'about', 'services', 'projects', 'contact'];
+
+const LABELS = {
+  ar: {
+    nav: { index: 'الرئيسية', about: 'من نحن', services: 'خدماتنا', projects: 'مشاريعنا', contact: 'تواصل معنا' },
+    langLabel: 'EN', cta: 'تواصل معنا', scroll: 'مرّر',
+    more: 'اعرف أكثر', allServices: 'كل الخدمات', allProjects: 'كل المشاريع', viewProject: 'عرض',
+    heroCard1: 'من الحفر إلى التسليم', heroCard2: 'إشراف هندسي يومي',
+    built: 'من العظم إلى التشطيب', builtText: 'كل قطعة تنحط في مكانها الصح. نتابع التفاصيل بأنفسنا لين يكتمل البيت.',
+    introEyebrow: 'من نحن',
+    sphereEyebrow: 'كيف نشتغل', sphereTitle: 'كل قطعة\nفي مكانها.', sphereText: 'آلاف القطع تتركب في أي مشروع. دورنا إن كل وحدة منها تنحط صح، وفي وقتها.',
+    servicesEyebrow: 'خدماتنا', servicesTitle: 'فريق واحد\nلكل مراحل مشروعك',
+    projectsEyebrow: 'مشاريعنا', projectsTitle: 'شغلنا على أرض الواقع', projectsLead: 'صور حقيقية من مواقعنا. اسحب أو مرّر.',
+    ctaTitle: 'خلّنا نبني\nمشروعك.', ctaText: 'كلمنا الحين ونرتب معك زيارة للموقع.',
+    aboutTitle: 'نبني بذكاء،\nوننفّذ بإتقان.', valuesEyebrow: 'قيمنا', valuesTitle: 'اللي يميز شغلنا',
+    processEyebrow: 'مراحل العمل', processTitle: 'من أول حفرة إلى تسليم المفتاح',
+    servicesPageTitle: 'خدمات متكاملة\nلمشروعك.', servicesPageLead: 'من الحفر والأساسات إلى العظم والتأسيس والعزل والتشطيب، مع إشراف هندسي في كل مرحلة.',
+    projectsPageTitle: 'مشاريع قائمة\nومنجزة.', projectsPageLead: 'لقطات حقيقية من مواقع العمل. اضغط على أي مشروع لعرضه بالحجم الكامل.',
+    contactPageTitle: 'خلّنا نبني\nمشروعك.', contactPageLead: 'اتصل أو راسلنا واتساب، ونرد عليك بأسرع وقت.',
+    phone: 'الجوال', whatsapp: 'واتساب', email: 'البريد الإلكتروني', address: 'العنوان',
+    reviews: 'شوف تقييماتنا في قوقل', openMap: 'افتح الموقع في الخرائط', socials: 'تابعنا',
+    catEyebrow: 'كتالوج أعمالنا', catTitle: 'كل مرحلة\nموثقة بالصور.', catLead: 'صور حقيقية من مواقعنا، مرتبة حسب مراحل التنفيذ. افتح أي كتالوج وتصفح الصور.', photos: 'صورة', openCat: 'افتح الكتالوج', viewPhotos: 'شوف صور التنفيذ',
+    featEyebrow: 'من أعمالنا', featTitle: 'شغل يتكلم عن نفسه.', featLead: 'مختارات من أفضل أعمالنا المنفذة، من الأساسات إلى الواجهات.', allCats: 'تصفح كل الكتالوجات',
+    tipsEyebrow: 'نصائح من الموقع', tipsTitle: 'تفاصيل صغيرة\nترفع جودة بيتك.', tipsLead: 'أشياء نهتم فيها في كل مشروع، ونشاركك إياها عشان تعرف وش تسأل عنه.', wrong: 'غلط', right: 'صح', prev: 'السابق', next: 'التالي',
+    rights: 'جميع الحقوق محفوظة', close: 'إغلاق', drag: 'اسحب',
+    filterAll: 'الكل', status: { ongoing: 'قيد التنفيذ', done: 'منجز', upcoming: 'قريباً' },
+    statsEyebrow: 'أرقامنا', whyEyebrow: 'ليش نحن',
+    form: { title: 'أرسل لنا تفاصيل مشروعك', name: 'الاسم', phone: 'رقم الجوال', type: 'نوع المشروع', msg: 'تفاصيل المشروع', send: 'إرسال',
+      types: ['فيلا سكنية', 'عمارة', 'تشطيب', 'إشراف', 'أخرى'], note: 'يفتح الإرسال تطبيق البريد عندك والرسالة جاهزة.',
+      errName: 'اكتب اسمك', errPhone: 'اكتب رقم جوال صحيح', errMsg: 'اكتب تفاصيل مختصرة', ok: 'تمام! انفتح تطبيق البريد، اضغط إرسال هناك.' },
+    marquee: ['بناء', 'تشطيبات', 'سباكة وكهرباء', 'عوازل', 'إدارة مشاريع', 'حفر وإحلال'],
+  },
+  en: {
+    nav: { index: 'Home', about: 'About', services: 'Services', projects: 'Projects', contact: 'Contact' },
+    langLabel: 'ع', cta: 'Contact us', scroll: 'Scroll',
+    more: 'Learn more', allServices: 'All services', allProjects: 'All projects', viewProject: 'View',
+    heroCard1: 'From ground to keys', heroCard2: 'Daily engineering supervision',
+    built: 'From structure to finish', builtText: 'Every piece goes exactly where it belongs. We follow every detail ourselves until the home is complete.',
+    introEyebrow: 'About us',
+    sphereEyebrow: 'How we work', sphereTitle: 'Every piece\nin its place.', sphereText: 'Thousands of pieces come together in every project. Our job is to put each one in the right place, at the right time.',
+    servicesEyebrow: 'Services', servicesTitle: 'One team\nfor every stage',
+    projectsEyebrow: 'Projects', projectsTitle: 'Our work on the ground', projectsLead: 'Real photos from our sites. Drag or scroll.',
+    ctaTitle: "Let's build\nyour project.", ctaText: 'Talk to us today and we will arrange a site visit.',
+    aboutTitle: 'Built smart.\nDelivered right.', valuesEyebrow: 'Our values', valuesTitle: 'What sets our work apart',
+    processEyebrow: 'How we work', processTitle: 'From the first dig to the keys',
+    servicesPageTitle: 'Complete services\nfor your project.', servicesPageLead: 'From excavation and foundations to structure, MEP, insulation and finishing, with engineering supervision at every stage.',
+    projectsPageTitle: 'Ongoing &\ncompleted projects.', projectsPageLead: 'Real photos from our sites. Tap any project to see it full size.',
+    contactPageTitle: "Let's build\nyour project.", contactPageLead: 'Call us or message us on WhatsApp and we will get back to you quickly.',
+    phone: 'Phone', whatsapp: 'WhatsApp', email: 'Email', address: 'Address',
+    reviews: 'See our Google reviews', openMap: 'Open in Maps', socials: 'Follow us',
+    catEyebrow: 'Work catalogue', catTitle: 'Every stage,\ndocumented.', catLead: 'Real photos from our sites, organised by construction stage. Open any catalogue to browse.', photos: 'photos', openCat: 'Open catalogue', viewPhotos: 'See the work photos',
+    featEyebrow: 'Selected work', featTitle: 'Work that speaks for itself.', featLead: 'A selection of our finest executed work, from foundations to facades.', allCats: 'Browse all catalogues',
+    tipsEyebrow: 'Notes from site', tipsTitle: 'Small details\nthat raise quality.', tipsLead: 'Things we care about on every project, shared so you know what to ask for.', wrong: 'Wrong', right: 'Right', prev: 'Previous', next: 'Next',
+    rights: 'All rights reserved', close: 'Close', drag: 'Drag',
+    filterAll: 'All', status: { ongoing: 'Ongoing', done: 'Completed', upcoming: 'Upcoming' },
+    statsEyebrow: 'Our numbers', whyEyebrow: 'Why us',
+    form: { title: 'Tell us about your project', name: 'Name', phone: 'Phone number', type: 'Project type', msg: 'Project details', send: 'Send',
+      types: ['Villa', 'Building', 'Finishing', 'Supervision', 'Other'], note: 'Sending opens your email app with the message ready.',
+      errName: 'Please enter your name', errPhone: 'Please enter a valid phone number', errMsg: 'Please add a few details', ok: 'Done! Your email app opened. Press send there.' },
+    marquee: ['Construction', 'Finishing', 'Plumbing & Electrical', 'Insulation', 'Project Management', 'Excavation'],
+  },
+};
+
+export function ctx(lang, page) {
+  const isAr = lang === 'ar';
+  const root = isAr ? './' : '../';
+  const file = (p) => (p === 'index' ? 'index.html' : `${p}.html`);
+  const has = (v) => typeof v === 'string' && v.trim().length > 0;
+  const t = (o, k) => (o?.[`${k}_${lang}`] ?? '').toString().trim();
+  const u = (path) => (has(path) && path.startsWith('/') ? root + path.slice(1) : path || '');
+  const href = (p) => (isAr ? root : root + 'en/') + file(p);
+  const otherHref = isAr ? root + 'en/' + file(page) : root + file(page);
+  const c = site.contact;
+  const waNum = (c.whatsapp || '').replace(/\D/g, '');
+  const yt = (url) => {
+    if (!has(url)) return '';
+    const m = url.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
+    return m ? m[1] : '';
+  };
+  return {
+    lang, isAr, page, root, has, t, u, href, otherHref, site, L: LABELS[lang],
+    waLink: waNum ? `https://wa.me/${waNum}` : '',
+    waNum,
+    telLink: has(c.phone) ? `tel:${c.phone.replace(/[^\d+]/g, '')}` : '',
+    yt,
+    pad2: (i) => String(i + 1).padStart(2, '0'),
+    lines: (s) => (s || '').split('\n').map((x) => x.trim()).filter(Boolean),
+    list: (obj, key = 'title') => Object.values(obj || {}).filter((x) => has(t(x, key)) || has(x.image)),
+    cats: () => Object.entries(site.catalogs || {})
+      .map(([id, g]) => ({ id, ...g, images: (g.images || []).filter(has).map(u) }))
+      .filter((g) => has(t(g, 'title')) && g.images.length),
+  };
+}

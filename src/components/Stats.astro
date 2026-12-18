@@ -1,0 +1,23 @@
+---
+const { c, dark = false } = Astro.props;
+const { t, site, has, L } = c;
+const stats = Object.values(site.stats || {}).filter((s) => has(s.value) && has(t(s, 'label')));
+---
+{stats.length > 0 && (
+  <section class:list={['stats', { dark }]} data-light="#ffffff">
+    <div class="wrap">
+      <span class="eyebrow rv">{L.statsEyebrow}</span>
+      <div class="sgrid">
+        {stats.map((s) => {
+          const m = s.value.match(/^(\D*)([\d.,]+)(.*)$/);
+          return (
+            <div class="stat rv">
+              <b>{m ? <>{m[1]}<span class="count" data-to={m[2].replace(/,/g, '')}>0</span>{m[3]}</> : s.value}</b>
+              <span>{t(s, 'label')}</span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+)}
