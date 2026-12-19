@@ -5,7 +5,11 @@
     "tagline_ar": "بناء · تشطيبات · سباكة وكهرباء · عوازل · إدارة مشاريع",
     "tagline_en": "Construction · Finishing · MEP · Insulation · Project Management",
     "badge_ar": "مؤسسة سعودية متخصصة في تشييد المباني",
-    "badge_en": "A Saudi firm specialised in building construction"
+    "badge_en": "A Saudi firm specialised in building construction",
+    "logo_white": "/uploads/logo-white.png",
+    "mark_dark": "/uploads/mark-dark.png",
+    "mark_white": "/uploads/mark-white.png",
+    "share_image": "/uploads/project-7.webp"
   },
   "hero": {
     "title_ar": "نبني\nالمستقبل.",

@@ -50,6 +50,18 @@ content:
       type: string
       options:
         maxlength: 70
+    - name: logo_white
+      label: الشعار الكامل (أبيض، يظهر أسفل الموقع)
+      type: image
+    - name: mark_dark
+      label: رمز IQ (داكن، أعلى الموقع)
+      type: image
+    - name: mark_white
+      label: رمز IQ (أبيض، شاشة التحميل والقائمة)
+      type: image
+    - name: share_image
+      label: صورة المشاركة (تظهر عند إرسال رابط الموقع)
+      type: image
   - name: hero
     label: الواجهة الرئيسية
     type: object

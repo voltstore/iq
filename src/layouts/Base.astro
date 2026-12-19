@@ -5,6 +5,7 @@ const { lang = 'ar', page = 'index', title: pageTitle = '', desc: pageDesc = '' 
 const c = ctx(lang, page);
 const { isAr, L, site, t, root, href } = c;
 const b = site.brand;
+const img = (v, d) => c.u(c.has(v) ? v : d);
 const name = t(b, 'name');
 const title = page === 'index' ? `${name} | ${isAr ? 'IQ Constructing' : 'معدل الذكاء للمقاولات'}` : `${pageTitle} | ${name}`;
 const desc = pageDesc || t(site.hero, 'subtitle');
@@ -29,19 +30,19 @@ import Socials from '../components/Socials.astro';
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={desc} />
-    <meta property="og:image" content={`${siteUrl}/uploads/project-7.webp`} />
+    <meta property="og:image" content={siteUrl + (c.has(b.share_image) ? b.share_image : '/uploads/project-7.webp')} />
     <meta property="og:locale" content={isAr ? 'ar_SA' : 'en_US'} />
-    <link rel="preload" as="image" href={`${root}uploads/mark-dark.png`} />
+    <link rel="preload" as="image" href={img(b.mark_dark, '/uploads/mark-dark.png')} />
     <script is:inline>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('entering');</script>
   </head>
   <body>
-    <div class="curtain" aria-hidden="true"><img src={`${root}uploads/mark-white.png`} alt="" width="62" height="78" /></div>
+    <div class="curtain" aria-hidden="true"><img src={img(b.mark_white, '/uploads/mark-white.png')} alt="" width="62" height="78" /></div>
 
     <header class="nav" id="nav">
       <div class="bar">
         <a class="brand" href={href('index')} aria-label={name}>
-          <img class="d" src={`${root}uploads/mark-dark.png`} alt="IQ" width="27" height="34" />
-          <img class="w" src={`${root}uploads/mark-white.png`} alt="IQ" width="27" height="34" />
+          <img class="d" src={img(b.mark_dark, '/uploads/mark-dark.png')} alt="IQ" width="27" height="34" />
+          <img class="w" src={img(b.mark_white, '/uploads/mark-white.png')} alt="IQ" width="27" height="34" />
           <span>{name}</span>
         </a>
         <nav class="links" aria-label="main">
@@ -73,7 +74,7 @@ import Socials from '../components/Socials.astro';
       <div class="wrap">
         <div class="f-top">
           <div>
-            <img src={`${root}uploads/logo-white.png`} alt={name} width="150" height="143" loading="lazy" />
+            <img src={img(b.logo_white, '/uploads/logo-white.png')} alt={name} width="150" height="143" loading="lazy" />
           </div>
           <nav>
             {PAGES.map((p) => <a href={href(p)}>{L.nav[p]}</a>)}
