@@ -1,0 +1,18 @@
+---
+const { c } = Astro.props;
+const { L, pad2 } = c;
+---
+<section class="bp dark" id="bp" data-light="#ffffff">
+  <div class="bp-stage">
+    <canvas id="bp3d" aria-hidden="true"></canvas>
+    <div class="bp-grain" aria-hidden="true"></div>
+    <div class="wrap bp-copy">
+      <span class="eyebrow rv">{L.bpEyebrow}</span>
+      <h2 class="mega split">{L.bpTitle}</h2>
+      <p class="lead rv">{L.bpText}</p>
+    </div>
+    <ol class="wrap bp-steps" id="bpSteps">
+      {L.bpSteps.map((s, i) => <li><i>{pad2(i)}</i><b>{s}</b><span class="bar"><em></em></span></li>)}
+    </ol>
+  </div>
+</section>

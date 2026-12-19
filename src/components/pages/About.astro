@@ -3,11 +3,20 @@ import PageHero from '../PageHero.astro';
 import Marquee from '../Marquee.astro';
 import Cta from '../Cta.astro';
 import Stats from '../Stats.astro';
+import Certificates from '../Certificates.astro';
 const { c } = Astro.props;
 const { t, u, L, site, list, pad2 } = c;
 const { about } = site;
+const icons = [
+  '<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>',
+  '<circle cx="12" cy="12" r="3"/><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>',
+  '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+  '<path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/>',
+  '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+];
+
 ---
-<PageHero eyebrow={L.nav.about} title={t(about, 'title')} lead={t(site.brand, 'member')} mark />
+<PageHero eyebrow={L.nav.about} title={t(about, 'title')} lead={t(about, 'lead')} mark />
 
 <section class="story" data-light="#ffffff">
   <div class="wrap story-grid">
@@ -24,17 +33,36 @@ const { about } = site;
 
 <Stats c={c} />
 
-<section class="values" data-light="#ffffff">
+<section class="why" data-light="#ffffff">
   <div class="wrap">
-    <span class="eyebrow rv">{L.whyEyebrow}</span>
-    <h2 class="h2 split">{L.valuesTitle}</h2>
-    <div class="vgrid">
-      {list(site.values).map((v, i) => (
-        <article class="vcard rv"><span class="n">{pad2(i)}</span><h3>{t(v, 'title')}</h3><p>{t(v, 'desc')}</p></article>
-      ))}
+    <div class="why-head">
+      <span class="eyebrow rv">{L.whyEyebrow}</span>
+      <h2 class="mega split">{L.valuesTitle}</h2>
     </div>
+    <ol class="why-list">
+      {list(site.values).map((v, i) => (
+        <li class="why-item rv">
+          <span class="n">{pad2(i)}</span>
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[i % icons.length]} /></span>
+          <h3>{t(v, 'title')}</h3>
+          <p>{t(v, 'desc')}</p>
+        </li>
+      ))}
+    </ol>
   </div>
 </section>
+
+{c.has(t(about, 'vision')) && (
+  <section class="vision dark" data-light="#ffffff">
+    <div class="wrap">
+      <span class="eyebrow rv">{L.visionEyebrow}</span>
+      <p class="statement vstate">{t(about, 'vision')}</p>
+      <span class="vision-mark" aria-hidden="true">IQ</span>
+    </div>
+  </section>
+)}
+
+<Certificates c={c} />
 
 <section class="process dark" data-light="#ffffff">
   <div class="wrap">

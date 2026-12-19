@@ -1,0 +1,28 @@
+---
+import Arrow from './Arrow.astro';
+const { c } = Astro.props;
+const { t, u, L, site, has } = c;
+const sc = site.showcase || {};
+const imgs = (sc.images || []).filter(has).map(u);
+const title = t(sc, 'title');
+---
+{imgs.length > 0 && has(title) && (
+  <section class="show dark" id="show" data-light="#ffffff">
+    <div class="show-stage">
+      <figure class="show-main" id="showMain" data-gallery={JSON.stringify(imgs)} data-title={title.replace(/\n/g, ' ')} tabindex="0" role="button" aria-label={L.showBtn}>
+        <img src={imgs[0]} alt={title.replace(/\n/g, ' ')} decoding="async" />
+        <span class="show-shade"></span>
+      </figure>
+      <div class="wrap show-copy">
+        <span class="eyebrow">{L.showEyebrow}</span>
+        <h2 class="mega" id="showTitle">{title}</h2>
+        <p class="lead">{t(sc, 'desc')}</p>
+        <button class="btn light" type="button" data-gallery={JSON.stringify(imgs)} data-title={title.replace(/\n/g, ' ')}>{L.showBtn}<span class="dot"><Arrow /></span></button>
+      </div>
+      <div class="show-side" aria-hidden="true">
+        {imgs.slice(1, 3).map((src, i) => <figure class:list={['sfig', 's' + i]}><img src={src} alt="" loading="lazy" decoding="async" /></figure>)}
+      </div>
+      <span class="show-count" aria-hidden="true">IQ — {String(imgs.length).padStart(2, '0')}</span>
+    </div>
+  </section>
+)}

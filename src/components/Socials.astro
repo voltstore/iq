@@ -1,0 +1,12 @@
+---
+const { c, cls = '' } = Astro.props;
+const ct = c.site.contact;
+const items = [['TikTok', ct.tiktok], ['Snapchat', ct.snapchat], ['Instagram', ct.instagram], ['X', ct.x]].filter(([, u]) => c.has(u));
+---
+{items.length > 0 && (
+  <ul class:list={['soc', cls]}>
+    {items.map(([n, url]) => (
+      <li><a href={url} target="_blank" rel="noopener" aria-label={n}><span>{n}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+    ))}
+  </ul>
+)}

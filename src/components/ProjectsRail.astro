@@ -1,0 +1,30 @@
+---
+import Arrow from './Arrow.astro';
+const { c } = Astro.props;
+const { t, u, L, list, site, pad2, href } = c;
+const projects = list(site.projects).filter((p) => c.has(p.image));
+---
+<section class="rail" id="rail" data-light="#ffffff">
+  <div class="rail-stage">
+    <div class="wrap rail-head">
+      <div>
+        <span class="eyebrow rv">{L.projectsEyebrow}</span>
+        <h2 class="h2 split">{L.projectsTitle}</h2>
+      </div>
+      <p class="lead rv">{L.projectsLead}</p>
+    </div>
+    <div class="rail-view">
+      <div class="rail-track" id="railTrack">
+        {projects.map((p, i) => (
+          <article class="rcard" tabindex="0" role="button"
+            data-img={u(p.image)} data-title={t(p, 'title')} data-desc={t(p, 'desc')} data-yt={c.yt(p.video) || undefined}>
+            <div class="rimg"><img src={u(p.image)} alt={t(p, 'title')} loading="lazy" decoding="async" /></div>
+            <div class="rmeta"><span class="n">{pad2(i)}</span><h3>{t(p, 'title')}</h3><p>{t(p, 'desc')}</p></div>
+          </article>
+        ))}
+        <a class="rcard rmore" href={href('projects')}><span>{L.allProjects}</span><span class="go"><Arrow /></span></a>
+      </div>
+    </div>
+    <div class="wrap rail-foot"><div class="rail-progress"><i id="railProg"></i></div></div>
+  </div>
+</section>

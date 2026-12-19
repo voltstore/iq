@@ -1,0 +1,29 @@
+---
+const { c } = Astro.props;
+const { t, u, L, site, has, pad2 } = c;
+const certs = Object.values(site.certs || {}).filter((x) => has(x.image) && has(t(x, 'title')));
+---
+{certs.length > 0 && (
+  <section class="certs" id="certs" data-light="#ffffff">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow rv">{L.certEyebrow}</span>
+        <h2 class="h2 split">{L.certTitle}</h2>
+        <p class="lead rv">{L.certLead}</p>
+      </div>
+      <div class="cert-grid">
+        {certs.map((x, i) => (
+          <article class="cert rv" tabindex="0" role="button" data-gallery={JSON.stringify([u(x.image)])} data-title={t(x, 'title')} data-desc={t(x, 'meta')}>
+            <div class="cert-doc"><img src={u(x.image)} alt={t(x, 'title')} loading="lazy" decoding="async" /><span class="cert-glare"></span></div>
+            <div class="cert-body">
+              <span class="n">{pad2(i)}</span>
+              <h3>{t(x, 'title')}</h3>
+              <p class="iss">{t(x, 'issuer')}</p>
+              {has(t(x, 'meta')) && <p class="meta">{t(x, 'meta')}</p>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

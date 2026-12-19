@@ -96,8 +96,8 @@ $$('.split').forEach((el) => {
     .map((line) => line.trim().split(/\s+/).filter(Boolean).map((w) => `<span class="w"><span>${w}</span></span>`).join(' '))
     .join('<br>');
 });
-const stmt = $('#statement');
-if (stmt) stmt.innerHTML = stmt.textContent.trim().split(/\s+/).map((w) => `<span class="sw">${w}</span>`).join(' ');
+const stmts = $$('.statement');
+stmts.forEach((st) => { st.innerHTML = st.textContent.trim().split(/\s+/).map((w) => `<span class="sw">${w}</span>`).join(' '); });
 
 function intro() {
   if (reduced) return;
@@ -130,13 +130,13 @@ if (!reduced) {
     gsap.fromTo(box, { clipPath: 'inset(12% 12% 12% 12% round 22px)' }, { clipPath: 'inset(0% 0% 0% 0% round 22px)', ease: 'expo.out', duration: 1.6, scrollTrigger: { trigger: box, start: 'top 85%' } });
     if (img) gsap.fromTo(img, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: box, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
-  if (stmt) {
-    const words = stmt.querySelectorAll('.sw');
+  stmts.forEach((st) => {
+    const words = st.querySelectorAll('.sw');
     ScrollTrigger.create({
-      trigger: stmt, start: 'top 80%', end: 'bottom 40%', scrub: true,
+      trigger: st, start: 'top 80%', end: 'bottom 45%', scrub: true,
       onUpdate: (s) => { const n = Math.round(s.progress * words.length); words.forEach((w, i) => w.classList.toggle('on', i < n)); },
     });
-  }
+  });
   // marquee drifts with scroll velocity
   $$('.marquee .track').forEach((tr) => {
     ScrollTrigger.create({ trigger: tr, start: 'top bottom', end: 'bottom top', onUpdate: (s) => { tr.style.animationDuration = `${Math.max(12, 40 - Math.abs(s.getVelocity()) / 60)}s`; } });
@@ -144,6 +144,8 @@ if (!reduced) {
 } else {
   $$('.sw').forEach((w) => w.classList.add('on'));
 }
+
+$$('.why-item').forEach((el) => ScrollTrigger.create({ trigger: el, start: 'top 85%', once: true, onEnter: () => el.classList.add('in') }));
 
 /* ---------- magnetic buttons ---------- */
 if (!coarse && !reduced) {
@@ -370,35 +372,70 @@ if (heroCanvas && can3d) {
   $$('#stepsMini span').forEach((el) => el.classList.add('on'));
 }
 
-lazy3d($('#sphere3d'), async () => (await import('./sphere3d.js')).createSphere($('#sphere3d'), opts));
 lazy3d($('#mark3d'), async () => (await import('./mark3d.js')).createMark($('#mark3d'), opts), { margin: '300%' });
 
-// hanging project photos: pinned, scroll moves along the chain
-const hangCanvas = $('#hang3d');
-if (hangCanvas && can3d) {
-  let hang = null, hp = 0;
-  const prog = $('#hangProg');
+// blueprint -> building, pinned while it rises floor by floor
+const bpCanvas = $('#bp3d');
+if (bpCanvas) {
+  let bp = null, bpp = 0;
+  const steps = $$('#bpSteps li');
   ScrollTrigger.create({
-    trigger: '#hang', start: 'top top', end: 'bottom bottom', scrub: true,
-    onUpdate: (s) => { hp = s.progress; hang?.setProgress(hp, s.getVelocity()); if (prog) prog.style.transform = `scaleX(${hp})`; },
+    trigger: '#bp', start: 'top top', end: 'bottom bottom', scrub: true,
+    onUpdate: (s) => {
+      bpp = s.progress; bp?.setProgress(bpp);
+      steps.forEach((li, i) => {
+        const k = Math.min(1, Math.max(0, bpp * steps.length - i));
+        li.style.setProperty('--k', k.toFixed(3));
+        li.classList.toggle('on', k > 0.02);
+      });
+    },
   });
-  lazy3d($('#hang'), async () => {
-    const { createHang } = await import('./hang3d.js');
-    hang = createHang(hangCanvas, { ...opts, onPick: (d) => openLightbox(d) });
-    hang.setProgress(hp, 0);
-    return hang;
-  });
+  if (can3d) lazy3d($('#bp'), async () => { const { createBlueprint } = await import('./blueprint3d.js'); bp = createBlueprint(bpCanvas, opts); bp.setProgress(bpp); return bp; });
 }
 
-// chrome chain through the page (desktop / tablets with a mouse)
-const chainCanvas = $('#chain3d');
-if (chainCanvas && can3d && !lowPower) {
-  const start = async () => {
-    const { createChain } = await import('./chain3d.js');
-    createChain(chainCanvas, opts);
-    chainCanvas.classList.add('on');
+// featured villa: the photo opens from a framed card to full bleed, copy and side photos follow
+const show = $('#show');
+if (show && !reduced) {
+  const tl = gsap.timeline({ scrollTrigger: { trigger: show, start: 'top top', end: 'bottom bottom', scrub: 0.8 } });
+  const wide = innerWidth > 860;
+  tl.fromTo('#showMain', { clipPath: wide ? 'inset(18% 30% 18% 30% round 28px)' : 'inset(22% 12% 22% 12% round 22px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'power2.inOut', duration: 1 }, 0)
+    .fromTo('#showMain img', { scale: 1.25 }, { scale: 1.02, ease: 'power2.out', duration: 1.6 }, 0)
+    .fromTo('.show-shade', { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.55)
+    .fromTo('.show-copy > *', { y: 60, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08, duration: 0.5, ease: 'power3.out' }, 0.75)
+    .fromTo('.show-side .sfig', { yPercent: 120, rotate: (i) => (i ? -6 : 5) }, { yPercent: 0, rotate: (i) => (i ? -2 : 2), stagger: 0.12, duration: 0.7, ease: 'power3.out' }, 1.05)
+    .to('.show-count', { opacity: 1, duration: 0.3 }, 1.2)
+    .to({}, { duration: 0.4 });
+}
+
+// project rail: pinned, scroll moves the photos sideways with a 3D turn towards the centre
+const rail = $('#rail'), track = $('#railTrack');
+if (rail && track) {
+  const cards = $$('.rcard', track);
+  const prog = $('#railProg');
+  const dist = () => Math.max(0, track.scrollWidth - track.parentElement.clientWidth);
+  const tilt = () => {
+    const mid = innerWidth / 2;
+    cards.forEach((card) => {
+      const r = card.getBoundingClientRect();
+      const d = Math.max(-1.4, Math.min(1.4, (r.left + r.width / 2 - mid) / innerWidth));
+      card.style.setProperty('--ry', `${(-d * 22).toFixed(2)}deg`);
+      card.style.setProperty('--tz', `${(-Math.abs(d) * 120).toFixed(1)}px`);
+      card.style.setProperty('--pi', `${(Math.max(-1, Math.min(1, d)) * -7).toFixed(2)}%`);
+    });
   };
-  if (document.readyState === 'complete') setTimeout(start, 600); else addEventListener('load', () => setTimeout(start, 600));
+  gsap.to(track, {
+    x: () => (isRTL ? 1 : -1) * dist(), ease: 'none',
+    scrollTrigger: {
+      trigger: rail, start: 'top top', end: () => `+=${dist() + innerHeight * 0.25}`, pin: '.rail-stage', scrub: 0.6, invalidateOnRefresh: true,
+      onUpdate: (s) => { if (prog) prog.style.transform = `scaleX(${s.progress})`; if (!reduced) tilt(); },
+    },
+  });
+  if (!reduced) tilt();
+  cards.filter((c) => c.dataset.img).forEach((card) => {
+    const open = () => openLightbox(card.dataset);
+    card.addEventListener('click', open);
+    card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
 }
 
 addEventListener('load', () => ScrollTrigger.refresh());

@@ -2,7 +2,9 @@
 import Arrow from '../Arrow.astro';
 import Marquee from '../Marquee.astro';
 import Cta from '../Cta.astro';
-import HangGallery from '../HangGallery.astro';
+import ProjectsRail from '../ProjectsRail.astro';
+import Blueprint from '../Blueprint.astro';
+import Showcase from '../Showcase.astro';
 import Stats from '../Stats.astro';
 import Featured from '../Featured.astro';
 const { c } = Astro.props;
@@ -16,7 +18,7 @@ const services = list(site.services);
     <canvas id="villa3d" aria-hidden="true"></canvas>
     <div class="hero-fallback"><img src={u(site.projects.p7.image)} alt="" /></div>
     <div class="hero-copy" id="copyA">
-      <span class="chip"><i></i>{t(brand, 'member')}</span>
+      <span class="chip"><i></i>{t(brand, 'badge')}</span>
       <h1 class="split">{t(hero, 'title')}</h1>
       <p class="sub">{t(hero, 'subtitle')}</p>
       <div class="actions">
@@ -26,7 +28,7 @@ const services = list(site.services);
     </div>
     <div class="hero-cards" id="heroCards">
       <div class="hcard"><b>A→Z</b><span>{L.heroCard1}</span></div>
-      <div class="hcard dark"><b>3D</b><span>{L.heroCard2}</span></div>
+      <div class="hcard dark"><b>IQ</b><span>{L.heroCard2}</span></div>
     </div>
     <div class="hero-b" id="copyB">
       <span class="eyebrow">{L.built}</span>
@@ -47,17 +49,11 @@ const services = list(site.services);
   </div>
 </section>
 
-<section class="sphere dark" id="sphere" data-light="#ffffff">
-  <canvas id="sphere3d" aria-hidden="true"></canvas>
-  <div class="wrap sphere-copy">
-    <span class="eyebrow rv">{L.sphereEyebrow}</span>
-    <h2 class="mega split">{L.sphereTitle}</h2>
-    <p class="lead rv">{L.sphereText}</p>
-  </div>
-  <span class="sphere-hint">{L.drag}</span>
-</section>
+<Blueprint c={c} />
 
 <Stats c={c} />
+
+<Showcase c={c} />
 
 <section class="slist" data-light="#ffffff">
   <div class="wrap">
@@ -82,7 +78,7 @@ const services = list(site.services);
   <div class="follow" id="follow"><img alt="" /></div>
 </section>
 
-<HangGallery c={c} eyebrow={L.projectsEyebrow} title={L.projectsTitle} lead={L.projectsLead} />
+<ProjectsRail c={c} />
 
 <Featured c={c} />
 
